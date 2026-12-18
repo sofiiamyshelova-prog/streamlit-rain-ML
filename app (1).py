@@ -17,7 +17,7 @@ categorical_cols = aussie_rain['categorical_cols']
 encoded_cols = aussie_rain['encoded_cols']
 
 # Завантаження даних для отримання можливих значень
-data = pd.read_csv('data/weatherAUS.csv')  # Замість цього шляху вкажіть правильний шлях до вашого набору даних
+data = pd.read_csv('weatherAUS.csv')  # Замість цього шляху вкажіть правильний шлях до вашого набору даних
 
 # Отримання унікальних значень для категоріальних змінних
 locations = data['Location'].unique()
