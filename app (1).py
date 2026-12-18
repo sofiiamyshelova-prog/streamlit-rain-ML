@@ -4,7 +4,7 @@ import numpy as np
 import joblib
 
 # Завантаження всіх об'єктів із файлу
-aussie_rain = joblib.load('models/aussie_rain.joblib')
+aussie_rain = joblib.load('models/aussie_rain_logistic.joblib')
 
 model = aussie_rain['model']
 imputer = aussie_rain['imputer']
