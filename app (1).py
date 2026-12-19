@@ -3,6 +3,8 @@ import pandas as pd
 import numpy as np
 import joblib
 
+NAN_LABEL = 'NaN (невідомо)'
+
 def select_with_nan(label, options):
     options = [v for v in options if pd.notna(v)]
     choice = st.selectbox(label, [NAN_LABEL] + options, index=0)
@@ -60,29 +62,29 @@ with col1:
     date = st.date_input('Дата')
     rain_today = select_with_nan('Чи був дощ сьогодні?', rain_today_options)
     location = select_with_nan('Локація', locations)
-    min_temp = st.slider('Мінімальна температура (°C)', float(data['MinTemp'].min()), float(data['MinTemp'].max()), 0.0)
-    max_temp = st.slider('Максимальна температура (°C)', float(data['MaxTemp'].min()), float(data['MaxTemp'].max()), 0.0)
-    rainfall = st.slider('Кількість опадів (мм)', float(data['Rainfall'].min()), float(data['Rainfall'].max()), 0.0)
+    min_temp = st.slider('Мінімальна температура (°C)', float(data['MinTemp'].min()), float(data['MinTemp'].max()), 10.0)
+    max_temp = st.slider('Максимальна температура (°C)', float(data['MaxTemp'].min()), float(data['MaxTemp'].max()), 20.0)
+    rainfall = st.slider('Кількість опадів (мм)', float(data['Rainfall'].min()), float(data['Rainfall'].max()), 10.0)
     evaporation = st.slider('Випаровування (мм)', float(data['Evaporation'].min()), float(data['Evaporation'].max()), 0.0)
 
 with col2:
-    humidity_9am = st.slider('Вологість о 9:00 (%)', float(data['Humidity9am'].min()), float(data['Humidity9am'].max()), 0.0)
-    humidity_3pm = st.slider('Вологість о 15:00 (%)', float(data['Humidity3pm'].min()), float(data['Humidity3pm'].max()), 0.0)
-    pressure_9am = st.slider('Тиск о 9:00 (гПа)', float(data['Pressure9am'].min()), float(data['Pressure9am'].max()), 0.0)
-    pressure_3pm = st.slider('Тиск о 15:00 (гПа)', float(data['Pressure3pm'].min()), float(data['Pressure3pm'].max()), 0.0)
-    cloud_9am = st.slider('Хмарність о 9:00 (октави)', float(data['Cloud9am'].min()), float(data['Cloud9am'].max()), .0)
-    cloud_3pm = st.slider('Хмарність о 15:00 (октави)', float(data['Cloud3pm'].min()), float(data['Cloud3pm'].max()), .0)
-    temp_9am = st.slider('Температура о 9:00 (°C)', float(data['Temp9am'].min()), float(data['Temp9am'].max()), 0.0)
-    temp_3pm = st.slider('Температура о 15:00 (°C)', float(data['Temp3pm'].min()), float(data['Temp3pm'].max()), 0.0)
+    humidity_9am = st.slider('Вологість о 9:00 (%)', float(data['Humidity9am'].min()), float(data['Humidity9am'].max()), 50.0)
+    humidity_3pm = st.slider('Вологість о 15:00 (%)', float(data['Humidity3pm'].min()), float(data['Humidity3pm'].max()), 50.0)
+    pressure_9am = st.slider('Тиск о 9:00 (гПа)', float(data['Pressure9am'].min()), float(data['Pressure9am'].max()), 1000.0)
+    pressure_3pm = st.slider('Тиск о 15:00 (гПа)', float(data['Pressure3pm'].min()), float(data['Pressure3pm'].max()), 1000.0)
+    cloud_9am = st.slider('Хмарність о 9:00 (октави)', float(data['Cloud9am'].min()), float(data['Cloud9am'].max()), 5.0)
+    cloud_3pm = st.slider('Хмарність о 15:00 (октави)', float(data['Cloud3pm'].min()), float(data['Cloud3pm'].max()), 5.0)
+    temp_9am = st.slider('Температура о 9:00 (°C)', float(data['Temp9am'].min()), float(data['Temp9am'].max()), 20.0)
+    temp_3pm = st.slider('Температура о 15:00 (°C)', float(data['Temp3pm'].min()), float(data['Temp3pm'].max()), 20.0)
 
 with col3:
-    sunshine = st.slider('Сонячне світло (години)', float(data['Sunshine'].min()), float(data['Sunshine'].max()), 0.0)
+    sunshine = st.slider('Сонячне світло (години)', float(data['Sunshine'].min()), float(data['Sunshine'].max()), 10.0)
     wind_gust_dir = select_with_nan('Напрям вітру при поривах', wind_gust_dirs)
-    wind_gust_speed = st.slider('Швидкість пориву вітру (км/год)', float(data['WindGustSpeed'].min()), float(data['WindGustSpeed'].max()), 0.0)
+    wind_gust_speed = st.slider('Швидкість пориву вітру (км/год)', float(data['WindGustSpeed'].min()), float(data['WindGustSpeed'].max()), 50.0)
     wind_dir_9am = select_with_nan('Напрям вітру о 9:00', wind_dirs_9am)
     wind_dir_3pm = select_with_nan('Напрям вітру о 15:00', wind_dirs_3pm)
-    wind_speed_9am = st.slider('Швидкість вітру о 9:00 (км/год)', float(data['WindSpeed9am'].min()), float(data['WindSpeed9am'].max()), 0.0)
-    wind_speed_3pm = st.slider('Швидкість вітру о 15:00 (км/год)', float(data['WindSpeed3pm'].min()), float(data['WindSpeed3pm'].max()), 0.0)
+    wind_speed_9am = st.slider('Швидкість вітру о 9:00 (км/год)', float(data['WindSpeed9am'].min()), float(data['WindSpeed9am'].max()), 20.0)
+    wind_speed_3pm = st.slider('Швидкість вітру о 15:00 (км/год)', float(data['WindSpeed3pm'].min()), float(data['WindSpeed3pm'].max()), 20.0)
 
 # Кнопка для прогнозування
 if st.button("Прогнозувати"):
