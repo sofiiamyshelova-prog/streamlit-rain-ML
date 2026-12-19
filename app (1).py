@@ -15,15 +15,13 @@ numeric_cols = aussie_rain['numeric_cols']
 categorical_cols = aussie_rain['categorical_cols']
 encoded_cols = aussie_rain['encoded_cols']
 
-# Завантаження даних для випадаючих списків
-data = pd.read_csv('weatherAUS.csv')  
-
-# Значення для випадаючих списків
-locations = data['Location'].unique()
-wind_gust_dirs = data['WindGustDir'].unique()
-wind_dirs_9am = data['WindDir9am'].unique()
-wind_dirs_3pm = data['WindDir3pm'].unique()
-rain_today_options = data['RainToday'].unique()
+# Значення для випадаючих списків беремо з енкодера (CSV не потрібен)
+cats = dict(zip(categorical_cols, encoder.categories_))
+locations = cats['Location']
+wind_gust_dirs = cats['WindGustDir']
+wind_dirs_9am = cats['WindDir9am']
+wind_dirs_3pm = cats['WindDir3pm']
+rain_today_options = cats['RainToday']
 
 # Додаємо значення NaN як перший елемент випадаючих списків
 NAN_LABEL = 'NaN (невідомо)'
@@ -36,7 +34,7 @@ def select_with_nan(label, options):
 # Функція для прогнозування
 def predict_input(single_input):
     input_df = pd.DataFrame([single_input])
-    
+    input_df[numeric_cols] = input_df[numeric_cols].astype(float) 
     input_df[numeric_cols] = imputer.transform(input_df[numeric_cols])
     input_df[numeric_cols] = scaler.transform(input_df[numeric_cols])
     input_df[encoded_cols] = encoder.transform(input_df[categorical_cols])
@@ -76,7 +74,7 @@ with col2:
     temp_3pm = st.number_input('Температура о 15:00 (°C)', value=None, placeholder='Введіть число')
 
 with col3:
-    sunshine = st.number_input('Сонячне світло (години)', float(data['Sunshine'].min()), value=None, placeholder='Введіть число')
+    sunshine = st.number_input('Сонячне світло (години)', value=None, placeholder='Введіть число')
     wind_gust_dir = select_with_nan('Напрям вітру при поривах', wind_gust_dirs)
     wind_gust_speed = st.number_input('Швидкість пориву вітру (км/год)', value=None, placeholder='Введіть число')
     wind_dir_9am = select_with_nan('Напрям вітру о 9:00', wind_dirs_9am)
